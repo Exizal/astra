@@ -1,0 +1,6 @@
+# Data and spec files are checksummed: Git must never change their line endings.
+*.csv            -text
+*.b64            -text
+experiments/*.json -text
+# Windows launchers keep Windows line endings.
+*.bat            text eol=crlf
