@@ -1,0 +1,59 @@
+# Environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+node_modules/
+
+# Local research data: database, arrays, downloaded FITS, backups, run folders
+research/
+research-*/
+*.sqlite
+*.sqlite-*
+*.db
+*.npz
+*.fits
+*.fits.gz
+*.partial
+cache/
+
+# Logs and test output
+*.log
+*-console*.txt
+test-output*.txt
+
+# Build artifacts
+*.zip
+dist/
+build/
+ASTRA-Windows.zip
+
+# Generated reports (the app rewrites these). A small example lives in docs/example-report/
+reports/
+
+# Secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+credentials*.json
+secrets*.json
+.astra-instance
+*.token
+
+# OS junk and editors
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Private working notes (superseded by docs/ROADMAP.md)
+CLAUDE-HANDOFF.md
+CLAUDE.md
+.claude/
