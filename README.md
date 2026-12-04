@@ -3,6 +3,10 @@
 > **Not evidence of aliens.** ASTRA is a hobby-grade research tool. A flagged star means "an astronomer should look closer", nothing more. Dust, comets, binaries, starspots and instrument glitches all produce odd dips. No result from this project is a discovery, and none should be presented as one.
 
 
+![ASTRA's home page after its first 1,000 stars](docs/screenshot-home.png)
+
+*The home page after ASTRA's first 1,000 TESS stars: no unexplained lopsided dimming, and injection tests put an upper limit of about 1 in 80 systems (95% confidence). Full write-up: [docs/example-report](docs/example-report/).*
+
 **ASTRA looks for strange shadows around other stars.** It downloads brightness measurements that NASA's TESS space telescope recently took of thousands of stars. It searches them for one specific, unusual pattern: a star that dims again and again in a **lopsided** way, fading fast and recovering slowly, or the reverse. A round planet makes an even dip. Scientists have suggested that a very large artificial structure might not.
 
 ASTRA checks every candidate against ordinary explanations by itself. It also measures how often it would miss the pattern, so that "we found nothing" becomes a real, quotable result.
