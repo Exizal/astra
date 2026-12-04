@@ -1,0 +1,660 @@
+{
+  "experiment": "ASD-1",
+  "version": "1.1.0",
+  "spec_hash": "b58bd58fb4d8fb15",
+  "frozen": "2026-11-21T08:20:14+00:00",
+  "revisions": [],
+  "calibration": {
+    "null_stars": 120,
+    "null_sde_quantiles": {
+      "0.5": 4.8945721714806165,
+      "0.9": 6.65090212363765,
+      "0.99": 13.477830659169244
+    },
+    "null_above_threshold": 2,
+    "symmetric_injections": 600,
+    "symmetric_with_shape_fit": 199,
+    "symmetric_passing_shape_pre_threshold": 18,
+    "symmetric_false_asymmetry_rate": 0.005025125628140704,
+    "errors": [],
+    "percentile_rule_sde": 13.48
+  },
+  "spec": {
+    "experiment": "ASD-1",
+    "version": "1.1.0",
+    "question": "Among the TESS two-minute targets examined, what fraction of systems oriented so that objects cross the star show repeated dips whose ingress and egress durations differ strongly?",
+    "family": {
+      "period_days": [
+        0.7,
+        8.0
+      ],
+      "duration_hours": [
+        1.0,
+        6.0
+      ],
+      "max_duty_cycle": 0.08,
+      "depth_ppm": [
+        300.0,
+        30000.0
+      ],
+      "asymmetry_abs": [
+        0.5,
+        0.95
+      ],
+      "sloped_fraction": [
+        0.6,
+        1.0
+      ],
+      "min_covered_events": 3,
+      "event_coverage": 0.5,
+      "description": "Trapezoid dips repeating on a fixed period with identical shape; ingress and egress durations tau_in, tau_out; asymmetry A=(tau_out-tau_in)/(tau_out+tau_in); sloped fraction (tau_in+tau_out)/duration."
+    },
+    "quality_mask": 29375,
+    "detrend_days": 1.0,
+    "alternate_detrend_days": [
+      0.6,
+      1.6
+    ],
+    "gap_split_days": 0.5,
+    "bin_minutes": 10.0,
+    "search_durations_hours": [
+      1.0,
+      1.5,
+      2.2,
+      3.2,
+      4.5,
+      6.0
+    ],
+    "search_period_days": [
+      0.7,
+      8.0
+    ],
+    "max_rounds": 3,
+    "thresholds": {
+      "sde": 8.0,
+      "dbic": 10.0,
+      "asymmetry_abs": 0.3,
+      "jackknife_abs": 0.15,
+      "odd_even_sigma": 3.0,
+      "secondary_snr": 4.0,
+      "centroid_sigma": 4.0,
+      "background_sigma": 4.0,
+      "variability_amp_ratio": 0.3,
+      "alias_tolerance": 0.03,
+      "instrumental_event_fraction": 0.5,
+      "sap_ratio": [
+        0.4,
+        2.5
+      ],
+      "sap_snr": 3.0,
+      "odd_even_scatter": "within-parity",
+      "odd_even_min_fraction": 0.1,
+      "secondary_min_fraction": 0.1
+    },
+    "recovery": {
+      "period_tolerance": 0.01,
+      "aliases": [
+        1.0,
+        0.5,
+        2.0
+      ],
+      "epoch_tolerance": "max(duration/2, 0.05 d)"
+    },
+    "split": {
+      "rule": "blake2b(TIC) first byte < 52 is calibration (about 20%); the rest is the frozen inference sample"
+    },
+    "unresolved_rule": "Qualifying signals not matched to a catalogued planet or TOI ephemeris count as detections k. The 95% bound is reported with k detections (Poisson limits 3.00, 4.74, 6.30 for k=0,1,2). If k > 2 the bound is withheld.",
+    "thresholds_rule": "Detection: lowest SDE >= 8 (steps of 0.5) at which no flux-inverted calibration light curve passes the full pipeline. Shape: 99th percentile of delta-BIC for symmetric injections, floor 10."
+  },
+  "generated": "2026-11-21T13:04:18+00:00",
+  "nullcheck": {
+    "real": {
+      "stars": 120,
+      "qualifying": 0,
+      "with_detections": 10,
+      "errors": 0
+    },
+    "inverted": {
+      "stars": 120,
+      "qualifying": 0,
+      "with_detections": 7,
+      "errors": 0
+    }
+  },
+  "legacy_workload": null,
+  "nullcheck_hash": "b58bd58fb4d8fb15",
+  "software": {
+    "astra": "0.3.1",
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "code_sha256": {
+      "asd.py": "456d51778e7558ed1f2b58ca8d145ea9f255ed462c9e1fbae649dc85a35c2073",
+      "experiment.py": "34796da2c2f574cb5afadfcc47f4127bfef9ef91f8f87f86af6122ea051952aa"
+    }
+  },
+  "sample": {
+    "analyzed": 1000,
+    "first_observation": "2026-04-21T12:43:42.461",
+    "last_observation": "2026-10-04T20:27:06.613",
+    "sectors": [
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "states": {
+      "calibration:acquired": 120,
+      "inference:acquired": 1000
+    },
+    "excluded": [],
+    "selection": [
+      {
+        "split": "calibration",
+        "requested": 120,
+        "added": 120,
+        "manifests": {
+          "108": {
+            "count": 10798,
+            "digest": "6149227541f8665ae718bc9322e42f3864ef1c711fb3289035bcfb3031c50438"
+          },
+          "107": {
+            "count": 12998,
+            "digest": "0027bdf819f8aba1bccc33921f4b4f09531b118d7c16d6f852e23f92cf6e22d5"
+          },
+          "106": {
+            "count": 12996,
+            "digest": "42daeac2b7939922f782156d68666d6fc614384ce40d1559632eb89dda575951"
+          },
+          "105": {
+            "count": 12996,
+            "digest": "8fe3da8f2a3e294d207dfa00ffe5f265b148818cbf612d8d85fa94320eff6395"
+          },
+          "104": {
+            "count": 12996,
+            "digest": "f20ee245405539341bf31f64d21859a060f23cf022a9d2b8a305da4c0d8fa2f3"
+          },
+          "103": {
+            "count": 12995,
+            "digest": "6009079e8c2b77c5adfb2650b1dfd4a994dc8413cbdd504e1da44c417089444e"
+          }
+        },
+        "frame_size": 45859
+      },
+      {
+        "split": "inference",
+        "requested": 600,
+        "added": 600,
+        "manifests": {
+          "108": {
+            "count": 10798,
+            "digest": "6149227541f8665ae718bc9322e42f3864ef1c711fb3289035bcfb3031c50438"
+          },
+          "107": {
+            "count": 12998,
+            "digest": "0027bdf819f8aba1bccc33921f4b4f09531b118d7c16d6f852e23f92cf6e22d5"
+          },
+          "106": {
+            "count": 12996,
+            "digest": "42daeac2b7939922f782156d68666d6fc614384ce40d1559632eb89dda575951"
+          },
+          "105": {
+            "count": 12996,
+            "digest": "8fe3da8f2a3e294d207dfa00ffe5f265b148818cbf612d8d85fa94320eff6395"
+          },
+          "104": {
+            "count": 12996,
+            "digest": "f20ee245405539341bf31f64d21859a060f23cf022a9d2b8a305da4c0d8fa2f3"
+          },
+          "103": {
+            "count": 12995,
+            "digest": "6009079e8c2b77c5adfb2650b1dfd4a994dc8413cbdd504e1da44c417089444e"
+          }
+        },
+        "frame_size": 45859
+      },
+      {
+        "split": "inference",
+        "requested": 400,
+        "added": 400,
+        "manifests": {
+          "108": {
+            "count": 10798,
+            "digest": "6149227541f8665ae718bc9322e42f3864ef1c711fb3289035bcfb3031c50438"
+          },
+          "107": {
+            "count": 12998,
+            "digest": "0027bdf819f8aba1bccc33921f4b4f09531b118d7c16d6f852e23f92cf6e22d5"
+          },
+          "106": {
+            "count": 12996,
+            "digest": "42daeac2b7939922f782156d68666d6fc614384ce40d1559632eb89dda575951"
+          },
+          "105": {
+            "count": 12996,
+            "digest": "8fe3da8f2a3e294d207dfa00ffe5f265b148818cbf612d8d85fa94320eff6395"
+          },
+          "104": {
+            "count": 12996,
+            "digest": "f20ee245405539341bf31f64d21859a060f23cf022a9d2b8a305da4c0d8fa2f3"
+          },
+          "103": {
+            "count": 12995,
+            "digest": "6009079e8c2b77c5adfb2650b1dfd4a994dc8413cbdd504e1da44c417089444e"
+          }
+        },
+        "frame_size": 45859
+      }
+    ]
+  },
+  "bounds": [
+    {
+      "label": "All stars",
+      "stars": 1000,
+      "detections": 0,
+      "mean_efficiency": 0.23749999999999996,
+      "effective_stars": 237.49999999999997,
+      "trials": 10000,
+      "recovered": 2375,
+      "bound": 0.012566513460514487,
+      "bound_interval_68": [
+        0.012089343739757862,
+        0.013028719425156004
+      ],
+      "by_depth": [
+        {
+          "depth_ppm": [
+            300,
+            1000
+          ],
+          "trials": 2595,
+          "recovery": 0.03159922928709056,
+          "effective_stars": 31.59922928709056,
+          "bound": 0.09481243902439024
+        },
+        {
+          "depth_ppm": [
+            1000,
+            3000
+          ],
+          "trials": 2405,
+          "recovery": 0.15966735966735968,
+          "effective_stars": 159.66735966735968,
+          "bound": 0.018764010416666664
+        },
+        {
+          "depth_ppm": [
+            3000,
+            30000
+          ],
+          "trials": 5000,
+          "recovery": 0.3818,
+          "effective_stars": 381.79999999999995,
+          "bound": 0.00784704033525406
+        }
+      ],
+      "outcomes": {
+        "No qualifying signal": 896,
+        "Signals found, all explained or outside the family": 104
+      }
+    },
+    {
+      "label": "Cool red-dwarf stars (below 4000 K)",
+      "stars": 208,
+      "detections": 0,
+      "mean_efficiency": 0.13653846153846153,
+      "effective_stars": 28.4,
+      "trials": 2080,
+      "recovered": 284,
+      "bound": 0.10288940814867525,
+      "bound_interval_68": [
+        0.09331182815473443,
+        0.11515167202058019
+      ],
+      "by_depth": [
+        {
+          "depth_ppm": [
+            300,
+            1000
+          ],
+          "trials": 583,
+          "recovery": 0.010291595197255575,
+          "effective_stars": 2.1406518010291595,
+          "bound": null
+        },
+        {
+          "depth_ppm": [
+            1000,
+            3000
+          ],
+          "trials": 490,
+          "recovery": 0.05918367346938776,
+          "effective_stars": 12.310204081632653,
+          "bound": 0.24337533156498672
+        },
+        {
+          "depth_ppm": [
+            3000,
+            30000
+          ],
+          "trials": 1007,
+          "recovery": 0.24726911618669314,
+          "effective_stars": 51.43197616683217,
+          "bound": 0.058251699104108746
+        }
+      ],
+      "outcomes": {
+        "No qualifying signal": 168,
+        "Signals found, all explained or outside the family": 40
+      }
+    },
+    {
+      "label": "Sun-like stars (4000-6500 K)",
+      "stars": 346,
+      "detections": 0,
+      "mean_efficiency": 0.43352601156069365,
+      "effective_stars": 150.0,
+      "trials": 3460,
+      "recovered": 1500,
+      "bound": 0.019851711926950552,
+      "bound_interval_68": [
+        0.01925888986375286,
+        0.020636518544162923
+      ],
+      "by_depth": [
+        {
+          "depth_ppm": [
+            300,
+            1000
+          ],
+          "trials": 858,
+          "recovery": 0.04195804195804196,
+          "effective_stars": 14.517482517482518,
+          "bound": 0.20637186897880538
+        },
+        {
+          "depth_ppm": [
+            1000,
+            3000
+          ],
+          "trials": 841,
+          "recovery": 0.28894173602853745,
+          "effective_stars": 99.97384066587396,
+          "bound": 0.02996783938723566
+        },
+        {
+          "depth_ppm": [
+            3000,
+            30000
+          ],
+          "trials": 1761,
+          "recovery": 0.6933560477001703,
+          "effective_stars": 239.90119250425894,
+          "bound": 0.012488474812174234
+        }
+      ],
+      "outcomes": {
+        "No qualifying signal": 314,
+        "Signals found, all explained or outside the family": 32
+      }
+    }
+  ],
+  "injection_outcomes": {
+    "not detected": 6321,
+    "recovered": 2375,
+    "Ordinary dip shape": 534,
+    "Below detection threshold": 456,
+    "Insufficient observations": 151,
+    "Likely instrumental": 62,
+    "Consistent with a known kind of source": 59,
+    "Outside the frozen family": 42
+  },
+  "efficiency_by_magnitude": [
+    {
+      "tmag": [
+        0,
+        9
+      ],
+      "stars": 234,
+      "mean_efficiency": 0.5790598290598291
+    },
+    {
+      "tmag": [
+        9,
+        11
+      ],
+      "stars": 137,
+      "mean_efficiency": 0.4401459854014598
+    },
+    {
+      "tmag": [
+        11,
+        13
+      ],
+      "stars": 147,
+      "mean_efficiency": 0.25578231292517006
+    },
+    {
+      "tmag": [
+        13,
+        20
+      ],
+      "stars": 479,
+      "mean_efficiency": 0.008559498956158665
+    }
+  ],
+  "candidates": [],
+  "controls": {
+    "reference_planet": {
+      "name": "Pi Mensae c (TOI-144.01), TESS Sector 1",
+      "period_found": 6.26944170746315,
+      "sde": 22.077415589570357,
+      "outcome": "Ordinary dip shape",
+      "asymmetry": 0.14285714285714282,
+      "events": 5,
+      "depth_ppm": 298.43301994435205,
+      "recovered": true,
+      "sha256": "local cache"
+    },
+    "unusual_injection": {
+      "tic": 589826,
+      "injected": {
+        "period": 3.3,
+        "duration": 0.125,
+        "depth_ppm": 2500.0,
+        "asymmetry": 0.7,
+        "sloped_fraction": 0.9,
+        "phase": 0.37,
+        "ingress": 0.016875,
+        "egress": 0.095625
+      },
+      "recovered": false,
+      "outcome": "Ordinary dip shape",
+      "asymmetry": 0.5294117647058822,
+      "delta_bic": -5.096754985924108
+    },
+    "ordinary_examples": [
+      {
+        "tic": 281498280,
+        "period": 0.7501025563048389,
+        "sde": 28.96910636261594,
+        "outcome": "Consistent with a known kind of source",
+        "reason": "eclipsing binary (secondary eclipse at half phase)",
+        "asymmetry": 0.0
+      },
+      {
+        "tic": 78568736,
+        "period": 4.11019734100419,
+        "sde": 21.695033585400374,
+        "outcome": "Consistent with a known kind of source",
+        "reason": "eclipsing binary at twice the period (odd/even depths differ)",
+        "asymmetry": 0.22222222222222215
+      },
+      {
+        "tic": 7950617,
+        "period": 0.7239946978964048,
+        "sde": 20.167202810604092,
+        "outcome": "Consistent with a known kind of source",
+        "reason": "stellar rotation or pulsation (period matches the dominant variability)",
+        "asymmetry": 0.0
+      },
+      {
+        "tic": 5123582,
+        "period": 3.27825353623387,
+        "sde": 18.593131253311004,
+        "outcome": "Consistent with a known kind of source",
+        "reason": "eclipsing binary at twice the period (odd/even depths differ)",
+        "asymmetry": 0.0
+      },
+      {
+        "tic": 50648349,
+        "period": 3.79839983349992,
+        "sde": 17.750681068125314,
+        "outcome": "Consistent with a known kind of source",
+        "reason": "eclipsing binary (secondary eclipse at half phase)",
+        "asymmetry": 0.0
+      },
+      {
+        "tic": 13345143,
+        "period": 1.0084808673611962,
+        "sde": 17.153838875824416,
+        "outcome": "Likely instrumental",
+        "reason": "stellar rotation or pulsation (period matches the dominant variability); signal absent or different in simple-aperture flux (processing artifact)",
+        "asymmetry": 0.0
+      }
+    ]
+  },
+  "second_look": [],
+  "soft_check_losses": {
+    "rejected_as_known_kind": 59,
+    "trials": 10000
+  },
+  "vetoed_lopsided": [
+    {
+      "tic": 231058925,
+      "sector": 105,
+      "period": 0.7375821795547136,
+      "depth_ppm": 23547.791709469715,
+      "asymmetry": 0.4999999999999999,
+      "delta_bic": 46.21724763316655,
+      "outcome": "Outside the frozen family",
+      "duty_cycle": 0.24178096797430101,
+      "failed": {
+        "Within the frozen family (duty cycle)": {
+          "duty_cycle": 0.24178096797430101
+        },
+        "No secondary dip at half phase": {
+          "snr": 11.20661068330348,
+          "depth_ppm": 11858.266490266022
+        },
+        "Not a harmonic of stellar variability": {
+          "variability_period": 0.36957555058711683,
+          "amplitude_ratio": 0.60758003209481
+        }
+      }
+    },
+    {
+      "tic": 281498280,
+      "sector": 105,
+      "period": 0.7505077773807064,
+      "depth_ppm": 113749.83822581009,
+      "asymmetry": 0.8,
+      "delta_bic": 4873.075666504712,
+      "outcome": "Outside the frozen family",
+      "duty_cycle": 0.3097902606838155,
+      "failed": {
+        "Within the frozen family (duty cycle)": {
+          "duty_cycle": 0.3097902606838155
+        },
+        "Not a harmonic of stellar variability": {
+          "variability_period": 0.37527372833635736,
+          "amplitude_ratio": 0.412406784462705
+        }
+      }
+    },
+    {
+      "tic": 380336272,
+      "sector": 103,
+      "period": 0.9396018540451411,
+      "depth_ppm": 32578.20817899862,
+      "asymmetry": 0.5000000000000001,
+      "delta_bic": 11.264050667018541,
+      "outcome": "Outside the frozen family",
+      "duty_cycle": 0.19833755385967997,
+      "failed": {
+        "Within the frozen family (duty cycle)": {
+          "duty_cycle": 0.19833755385967997
+        },
+        "Not a harmonic of stellar variability": {
+          "variability_period": 0.31293602051159736,
+          "amplitude_ratio": 0.47630862815049646
+        },
+        "Signal also present in simple-aperture flux": {
+          "ratio": 0.2740777981057394,
+          "sap_snr": 2.2339271830974177
+        }
+      }
+    },
+    {
+      "tic": 464819147,
+      "sector": 103,
+      "period": 0.8514076573237079,
+      "depth_ppm": 124033.55631711356,
+      "asymmetry": -0.7894736842105262,
+      "delta_bic": 15.45856235639571,
+      "outcome": "Outside the frozen family",
+      "duty_cycle": 0.22022353027618108,
+      "failed": {
+        "Within the frozen family (duty cycle)": {
+          "duty_cycle": 0.22022353027618108
+        },
+        "Not a harmonic of stellar variability": {
+          "variability_period": 0.2838829201008796,
+          "amplitude_ratio": 0.6677843983417968
+        },
+        "Signal also present in simple-aperture flux": {
+          "ratio": 0.15429925944362016,
+          "sap_snr": 0.26672200519830364
+        }
+      }
+    }
+  ],
+  "crowding": {
+    "threshold": 0.8,
+    "crowded_stars": 497,
+    "share_of_detection_power": 0.06442105263157895,
+    "bound_if_crowded_stars_count_for_nothing": 0.013426637607961145
+  },
+  "comparison": {
+    "stars": 600,
+    "previous": "ASD-1",
+    "before": {
+      "spec_hash": "2e3eef25f9b4d5f3",
+      "detections": 0,
+      "mean_efficiency": 0.22083333333333333,
+      "effective_stars": 132.5,
+      "bound": 0.022462940337546148,
+      "lost_to_known_kind_checks": 123
+    },
+    "after": {
+      "spec_hash": "b58bd58fb4d8fb15",
+      "detections": 0,
+      "mean_efficiency": 0.23516666666666666,
+      "effective_stars": 141.1,
+      "bound": 0.021098357008813226,
+      "lost_to_known_kind_checks": 26
+    }
+  },
+  "supersedes": {
+    "name": "ASD-1",
+    "spec_hash": "2e3eef25f9b4d5f3"
+  },
+  "why": "ASD-1 injection diagnostics: the odd/even check rejected identical injected dips at 3-5 sigma because per-event errors ignore correlated dip-to-dip scatter, and the secondary check rejected half-phase wobbles only 2-5% as deep as the primary. 57 of 6,000 ASD-1 injections were lost this way. No inference star's real signal motivated the change: the ASD-1 second-look list was empty.",
+  "code_note": "Only the asd.py hash identifies the code that produced the verdicts; experiment.py was extended after the run (app integration) without changing the analysis functions.",
+  "transit_probability_examples": {
+    "0.7 d": 0.3014104486986556,
+    "3.0 d": 0.11423771131715713,
+    "8.0 d": 0.059406003823323
+  }
+}

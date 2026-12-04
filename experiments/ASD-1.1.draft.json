@@ -1,0 +1,94 @@
+{
+  "spec": {
+    "experiment": "ASD-1",
+    "version": "1.1.0",
+    "question": "Among the TESS two-minute targets examined, what fraction of systems oriented so that objects cross the star show repeated dips whose ingress and egress durations differ strongly?",
+    "family": {
+      "period_days": [
+        0.7,
+        8.0
+      ],
+      "duration_hours": [
+        1.0,
+        6.0
+      ],
+      "max_duty_cycle": 0.08,
+      "depth_ppm": [
+        300.0,
+        30000.0
+      ],
+      "asymmetry_abs": [
+        0.5,
+        0.95
+      ],
+      "sloped_fraction": [
+        0.6,
+        1.0
+      ],
+      "min_covered_events": 3,
+      "event_coverage": 0.5,
+      "description": "Trapezoid dips repeating on a fixed period with identical shape; ingress and egress durations tau_in, tau_out; asymmetry A=(tau_out-tau_in)/(tau_out+tau_in); sloped fraction (tau_in+tau_out)/duration."
+    },
+    "quality_mask": 29375,
+    "detrend_days": 1.0,
+    "alternate_detrend_days": [
+      0.6,
+      1.6
+    ],
+    "gap_split_days": 0.5,
+    "bin_minutes": 10.0,
+    "search_durations_hours": [
+      1.0,
+      1.5,
+      2.2,
+      3.2,
+      4.5,
+      6.0
+    ],
+    "search_period_days": [
+      0.7,
+      8.0
+    ],
+    "max_rounds": 3,
+    "thresholds": {
+      "sde": null,
+      "dbic": null,
+      "asymmetry_abs": 0.3,
+      "jackknife_abs": 0.15,
+      "odd_even_sigma": 3.0,
+      "secondary_snr": 4.0,
+      "centroid_sigma": 4.0,
+      "background_sigma": 4.0,
+      "variability_amp_ratio": 0.3,
+      "alias_tolerance": 0.03,
+      "instrumental_event_fraction": 0.5,
+      "sap_ratio": [
+        0.4,
+        2.5
+      ],
+      "sap_snr": 3.0,
+      "odd_even_scatter": "within-parity",
+      "odd_even_min_fraction": 0.1,
+      "secondary_min_fraction": 0.1
+    },
+    "recovery": {
+      "period_tolerance": 0.01,
+      "aliases": [
+        1.0,
+        0.5,
+        2.0
+      ],
+      "epoch_tolerance": "max(duration/2, 0.05 d)"
+    },
+    "split": {
+      "rule": "blake2b(TIC) first byte < 52 is calibration (about 20%); the rest is the frozen inference sample"
+    },
+    "unresolved_rule": "Qualifying signals not matched to a catalogued planet or TOI ephemeris count as detections k. The 95% bound is reported with k detections (Poisson limits 3.00, 4.74, 6.30 for k=0,1,2). If k > 2 the bound is withheld."
+  },
+  "supersedes": {
+    "name": "ASD-1",
+    "spec_hash": "2e3eef25f9b4d5f3"
+  },
+  "why": "ASD-1 injection diagnostics: the odd/even check rejected identical injected dips at 3-5 sigma because per-event errors ignore correlated dip-to-dip scatter, and the secondary check rejected half-phase wobbles only 2-5% as deep as the primary. 57 of 6,000 ASD-1 injections were lost this way. No inference star's real signal motivated the change: the ASD-1 second-look list was empty.",
+  "created": "2026-11-21T08:08:06+00:00"
+}

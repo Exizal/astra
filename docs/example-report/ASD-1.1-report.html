@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA Survey Report</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5b55;--card:#ffffff;--line:#e3e0d8;--accent:#2f5d8a;--good:#2e7d4f;--warn:#a6611a}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a9a69c;--card:#1e1e1c;--line:#34332f;--accent:#8fb6dd;--good:#7cc79a;--warn:#e0a25c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 80px}h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .4em}
+h2{font-size:1.2rem;margin:2.2em 0 .6em}.lead{font-size:1.2rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:18px 20px;border-radius:8px}
+.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}.stat b{display:block;font-size:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.bar{height:10px;background:var(--accent);border-radius:4px}.ok{color:var(--good)}.warn{color:var(--warn)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+code{font-size:.85em;word-break:break-all}svg{max-width:100%;height:auto}
+</style></head><body><main>
+<p class="muted">ASTRA · experiment ASD-1 v1.1.0 · generated 2026-11-21T13:04:18+00:00</p>
+<h1>Are there stars with strange, repeating, lopsided dimming?</h1>
+<p class="lead">We examined 1,000 stars that NASA&#x27;s TESS telescope watched in 2026 and found no unexplained repeating, lopsided dimming. Planting fake ones in the same data showed we would have caught such a pattern 24% of the time on average (dips from 0.03% to 3% deep; deep ones far more often), so at most about 1 in 80 of these star systems, seen edge-on from Earth, can be producing it (95% confidence).</p>
+
+<h2>What we looked for, in one picture</h2>
+<p>When a planet passes in front of its star, the star dims and recovers evenly. Scientists have suggested that a very large
+artificial structure, or anything that is not a round ball, could make a <b>lopsided</b> dip: fast to fade and slow to recover,
+or the reverse (Wright et al. 2016; Arnold 2005). We searched for that pattern repeating at least three times.</p>
+<svg viewBox="0 0 640 150" role="img" aria-label="A planet's dip is symmetric; the pattern we search for is lopsided">
+<g fill="none" stroke-width="3"><polyline stroke="var(--muted)" points="20,40 76,40 106,100 214,100 244,40 300,40"/>
+<polyline stroke="var(--accent)" points="340,40 396,40 409,100 446,100 564,40 620,40"/></g>
+<g fill="var(--fg)" font-size="14"><text x="160" y="130" text-anchor="middle">Planet: fades and recovers evenly</text>
+<text x="480" y="130" text-anchor="middle">What we hunt: fast fade, slow recovery (or reverse)</text>
+<text x="20" y="25" fill="var(--muted)">brightness →</text></g></svg>
+
+<div class="grid">
+<div class="stat"><b>1,000</b>different stars checked</div>
+<div class="stat"><b>0</b>unexplained lopsided signals</div>
+<div class="stat"><b>24%</b>chance we'd catch one if it were there</div>
+<div class="stat"><b>1 in 80</b>most systems that could have it</div>
+</div>
+
+<h2>What this means for the question "where is everybody?"</h2>
+<p>The Fermi paradox asks why we see no sign of other civilizations. This survey is one small, carefully measured piece of
+that search. A structure big enough to block a measurable share of its star's light would show up in measurements like these if it
+crossed our line of sight, whatever its builders intended, provided the dimming is deep enough for ASTRA to catch (see the table below).
+Finding nothing among these stars means such structures, <b>if they make this exact pattern</b>, are not common around them.
+It says nothing about civilizations that build differently, live around other stars, or whose structures don't cross our line of sight.</p>
+<p>Only systems that happen to be lined up edge-on with Earth can show a dip. For a star like the Sun, that is about
+30% of systems if the object circles every 0.7 days, falling to 6% at 8 days. Spread over
+<i>all</i> such systems, our limit is therefore much weaker: at the cautious end (8 days) it allows up to about 21%
+of them. Treat that as an illustration, not a precise limit.</p>
+
+<h2>Signals that passed every check</h2><ul><li>None. No star passed every check.</li></ul>
+
+<h2>How well does the detector work?</h2>
+<p>We planted 10,000 fake lopsided dips (10 per star) in NASA's measurements before ASTRA's own processing, then ran the
+exact same automatic search and checks. This tells us how often a real one would slip through.</p>
+<table><tr><th>Size of the dip</th><th>Fake signals</th><th>Caught</th><th>Limit for this size</th></tr><tr><td>0.03%–0.1% dimming</td><td>2595</td><td><div class='bar' style='width:3%'></div>3%</td><td>1 in 11</td></tr><tr><td>0.1%–0.3% dimming</td><td>2405</td><td><div class='bar' style='width:16%'></div>16%</td><td>1 in 53</td></tr><tr><td>0.3%–3% dimming</td><td>5000</td><td><div class='bar' style='width:38%'></div>38%</td><td>1 in 127</td></tr></table>
+<table><tr><th>Group of stars</th><th>Stars</th><th>Caught</th><th>Limit (95%)</th></tr><tr><td>All stars</td><td>1000</td><td>24%</td><td>1 in 80</td></tr><tr><td>Cool red-dwarf stars (below 4000 K)</td><td>208</td><td>14%</td><td>1 in 10</td></tr><tr><td>Sun-like stars (4000-6500 K)</td><td>346</td><td>43%</td><td>1 in 50</td></tr></table>
+
+<h2>Proof that the checks work</h2>
+<ul>
+<li><b>Known planet found:</b> Pi Mensae c (TOI-144.01), TESS Sector 1: found every 6.269 days
+(5 dips, about 298 ppm) and correctly labelled
+<i>Ordinary dip shape</i>, because a planet's dip is even, not lopsided.</li>
+<li><b>Planted unusual signal found:</b> a fake 0.25%, strongly lopsided dip every 3.3 days hidden in star TIC 589826
+(a star kept out of the tuning) was <span class="warn">missed</span>
+(measured lopsidedness +0.53).</li>
+<li><b>False alarms:</b> on 120 tuning stars whose light curves were turned upside down (this keeps their real noise and wobbles but turns every real dip into a bump) the full search flagged 0 as unexplained; on the same 120 stars the right way up it flagged 0. (7 and 10 of them had repeating signals that the checks explained.)</li>
+</ul>
+<details><summary>Ordinary signals the checks explained away (examples)</summary>
+<table><tr><th>Star</th><th>Repeats every</th><th>Verdict</th><th>Why</th></tr><tr><td>TIC 281498280</td><td>0.750 d</td><td>Consistent with a known kind of source</td><td>eclipsing binary (secondary eclipse at half phase)</td></tr><tr><td>TIC 78568736</td><td>4.110 d</td><td>Consistent with a known kind of source</td><td>eclipsing binary at twice the period (odd/even depths differ)</td></tr><tr><td>TIC 7950617</td><td>0.724 d</td><td>Consistent with a known kind of source</td><td>stellar rotation or pulsation (period matches the dominant variability)</td></tr><tr><td>TIC 5123582</td><td>3.278 d</td><td>Consistent with a known kind of source</td><td>eclipsing binary at twice the period (odd/even depths differ)</td></tr><tr><td>TIC 50648349</td><td>3.798 d</td><td>Consistent with a known kind of source</td><td>eclipsing binary (secondary eclipse at half phase)</td></tr><tr><td>TIC 13345143</td><td>1.008 d</td><td>Likely instrumental</td><td>stellar rotation or pulsation (period matches the dominant variability); signal absent or different in simple-aperture flux (processing artifact)</td></tr></table></details>
+<details><summary>What happened to every star</summary><table><tr><td>No qualifying signal</td><td>896</td></tr><tr><td>Signals found, all explained or outside the family</td><td>104</td></tr></table>
+<p class="muted">0 selected stars could not be analysed (reasons recorded in the JSON report).</p></details>
+<details><summary>Why fake signals were missed</summary><table><tr><td>not detected</td><td>6321</td></tr><tr><td>recovered</td><td>2375</td></tr><tr><td>Ordinary dip shape</td><td>534</td></tr><tr><td>Below detection threshold</td><td>456</td></tr><tr><td>Insufficient observations</td><td>151</td></tr><tr><td>Likely instrumental</td><td>62</td></tr><tr><td>Consistent with a known kind of source</td><td>59</td></tr><tr><td>Outside the frozen family</td><td>42</td></tr></table></details>
+
+<h2>Every lopsided signal that was rejected, and why</h2>
+<p>These real signals passed the lopsidedness test but failed another check. Zero detections means every one of them has an
+ordinary explanation under the frozen rules.</p>
+<table><tr><th>Star</th><th>Repeats every</th><th>Depth</th><th>Lopsided</th><th>Share of cycle dimmed</th><th>Failed checks</th></tr><tr><td>TIC 231058925</td><td>0.738 d</td><td>2.4%</td><td>+0.50</td><td>24%</td><td>Within the frozen family (duty cycle), No secondary dip at half phase, Not a harmonic of stellar variability</td></tr><tr><td>TIC 281498280</td><td>0.751 d</td><td>11.4%</td><td>+0.80</td><td>31%</td><td>Within the frozen family (duty cycle), Not a harmonic of stellar variability</td></tr><tr><td>TIC 380336272</td><td>0.940 d</td><td>3.3%</td><td>+0.50</td><td>20%</td><td>Within the frozen family (duty cycle), Not a harmonic of stellar variability, Signal also present in simple-aperture flux</td></tr><tr><td>TIC 464819147</td><td>0.851 d</td><td>12.4%</td><td>-0.79</td><td>22%</td><td>Within the frozen family (duty cycle), Not a harmonic of stellar variability, Signal also present in simple-aperture flux</td></tr></table>
+<p class="muted">Crowded fields: the fake dips did not move the star's light centre, but a real dip in a crowded field could.
+497 stars share their light with neighbours (more than 20%); together they supply
+6% of the search's power. Counting them as blind changes the limit to
+1 in 74.</p>
+
+<h2>Worth a second look</h2>
+<p>These stars showed a lopsided repeating dip that the shape test accepted, but one of two checks rejected it: the
+"alternate dips have equal depth" check or the "no second dip halfway round" check. Our planted-signal tests showed that
+these two checks sometimes wrongly reject real lopsided dips (59 of
+10,000 planted dips were lost this way). So these stars are listed for a human to look at.
+They are <b>not</b> counted as detections: the rules were fixed before the search, and changing them now would bias the result.</p>
+<ul><li>None.</li></ul>
+
+<h2>What changed from ASD-1</h2>
+<p>This is version 1.1.0. The previous version's tests showed that two checks (alternate dips of equal depth, and no
+dip halfway round the cycle) wrongly rejected some genuine lopsided dips. They now allow for normal dip-to-dip variation and
+ignore halfway dips smaller than a tenth of the main dip. A fake double star with alternating dips, or with a real halfway
+eclipse, is still rejected (automated test). The new rules were tuned only on the separate group of tuning stars, then frozen.</p><table><tr><th>Same 600 stars</th><th>ASD-1</th><th>This version</th></tr>
+<tr><td>Unexplained signals</td><td>0</td><td>0</td></tr>
+<tr><td>Chance we'd spot one</td><td>22.1%</td><td>23.5%</td></tr>
+<tr><td>Fake dips wrongly blamed on a known kind of source</td><td>123</td><td>26</td></tr>
+<tr><td>Most systems that could have it</td><td>1 in 45</td><td>1 in 47</td></tr></table><h2>Known weaknesses</h2><ul>
+<li>Faint stars (TESS magnitude above 13) are almost never sensitive enough; the limit is driven by brighter stars.</li></ul>
+
+<h2>Honest limits</h2>
+<ul>
+<li>Only the TESS two-minute targets, which astronomers chose for their own projects, not random stars.</li>
+<li>One 27-day observing period per star; slower patterns (repeating less than every 8 days) are outside this experiment.</li>
+<li>Single, one-off dips (like comets) are a separate question this limit does not cover.</li>
+<li>Fake signals were added to NASA's already-cleaned light curves, so losses inside NASA's own processing are not measured.</li>
+<li>Stars closer than about 5 arcseconds to a neighbour cannot be separated with the data used here.</li>
+<li>Thresholds were set on a separate group of 120 stars before the main group was analysed.</li>
+</ul>
+
+<details><summary>Technical definition (frozen before analysis)</summary>
+<p>Period 0.7–8.0 d; duration 1.0–6.0 h;
+depth 300–30000 ppm; |A| 0.5–0.95 where
+A=(τ_out−τ_in)/(τ_out+τ_in); ≥3 covered events; duty cycle ≤0.08.
+Detection SDE ≥ 8.0; asymmetric-vs-symmetric trapezoid ΔBIC ≥ 10.0 with |A| ≥ 0.3 and
+leave-one-event-out agreement. Checks: odd/even depth, secondary eclipse, stellar variability alias, momentum dumps, gap edges,
+background, centroid, simple-aperture flux, alternate detrending, strict quality flags. Bound: solve ∏(1−f·qᵢ)=0.05
+(Poisson limits if 1–2 detections). Specification hash <code>b58bd58fb4d8fb15</code>.</p>
+<p>Only the asd.py hash identifies the code that produced the verdicts; experiment.py was extended after the run (app integration) without changing the analysis functions. asd.py SHA-256 <code>456d51778e7558ed1f2b58ca8d145ea9f255ed462c9e1fbae649dc85a35c2073</code>.</p>
+<p>Software ASTRA 0.3.1, Python 3.13.5, NumPy 2.3.5.
+Observations 2026-04-21T12:43:42.461 to 2026-10-04T20:27:06.613, sectors [103, 104, 105, 106, 107, 108].</p></details>
+</main></body></html>

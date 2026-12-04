@@ -1,0 +1,1994 @@
+{
+  "spec": {
+    "experiment": "ASD-1",
+    "version": "1.0.0",
+    "question": "Among the TESS two-minute targets examined, what fraction of systems oriented so that objects cross the star show repeated dips whose ingress and egress durations differ strongly?",
+    "family": {
+      "period_days": [
+        0.7,
+        8.0
+      ],
+      "duration_hours": [
+        1.0,
+        6.0
+      ],
+      "max_duty_cycle": 0.08,
+      "depth_ppm": [
+        300.0,
+        30000.0
+      ],
+      "asymmetry_abs": [
+        0.5,
+        0.95
+      ],
+      "sloped_fraction": [
+        0.6,
+        1.0
+      ],
+      "min_covered_events": 3,
+      "event_coverage": 0.5,
+      "description": "Trapezoid dips repeating on a fixed period with identical shape; ingress and egress durations tau_in, tau_out; asymmetry A=(tau_out-tau_in)/(tau_out+tau_in); sloped fraction (tau_in+tau_out)/duration."
+    },
+    "quality_mask": 29375,
+    "detrend_days": 1.0,
+    "alternate_detrend_days": [
+      0.6,
+      1.6
+    ],
+    "gap_split_days": 0.5,
+    "bin_minutes": 10.0,
+    "search_durations_hours": [
+      1.0,
+      1.5,
+      2.2,
+      3.2,
+      4.5,
+      6.0
+    ],
+    "search_period_days": [
+      0.7,
+      8.0
+    ],
+    "max_rounds": 3,
+    "thresholds": {
+      "sde": 8.0,
+      "dbic": 10.0,
+      "asymmetry_abs": 0.3,
+      "jackknife_abs": 0.15,
+      "odd_even_sigma": 3.0,
+      "secondary_snr": 4.0,
+      "centroid_sigma": 4.0,
+      "background_sigma": 4.0,
+      "variability_amp_ratio": 0.3,
+      "alias_tolerance": 0.03,
+      "instrumental_event_fraction": 0.5,
+      "sap_ratio": [
+        0.4,
+        2.5
+      ],
+      "sap_snr": 3.0
+    },
+    "recovery": {
+      "period_tolerance": 0.01,
+      "aliases": [
+        1.0,
+        0.5,
+        2.0
+      ],
+      "epoch_tolerance": "max(duration/2, 0.05 d)"
+    },
+    "split": {
+      "rule": "blake2b(TIC) first byte < 52 is calibration (about 20%); the rest is the frozen inference sample"
+    },
+    "unresolved_rule": "Qualifying signals not matched to a catalogued planet or TOI ephemeris count as detections k. The 95% bound is reported with k detections (Poisson limits 3.00, 4.74, 6.30 for k=0,1,2). If k > 2 the bound is withheld.",
+    "thresholds_rule": "Detection: lowest SDE, floor 8, at which no flux-inverted calibration light curve passes the full pipeline (0/120 at 8.0; 7 null detections all rejected by checks). Shape: 99th percentile of delta-BIC for symmetric injections, floor 10 (0/199 symmetric shape fits exceeded 10)."
+  },
+  "spec_hash": "2e3eef25f9b4d5f3",
+  "frozen": "2026-11-20T23:22:04+00:00",
+  "calibration": {
+    "null_stars": 120,
+    "null_sde_quantiles": {
+      "0.5": 4.8945721714806165,
+      "0.9": 6.65090212363765,
+      "0.99": 13.477830659169244
+    },
+    "null_above_threshold": 2,
+    "symmetric_injections": 600,
+    "symmetric_with_shape_fit": 199,
+    "symmetric_passing_shape_pre_threshold": 22,
+    "symmetric_false_asymmetry_rate": 0.0,
+    "errors": [],
+    "real_first_peak_sde": [
+      2.927566706932996,
+      3.219905831388237,
+      3.309115075834978,
+      3.313854352589299,
+      3.336456834062177,
+      3.414800088062924,
+      3.5400076716489517,
+      3.702247786145284,
+      3.7716885271851375,
+      3.7831768978237283,
+      3.7906555756187648,
+      3.807131233541682,
+      3.8461993975467417,
+      3.8637126814179057,
+      3.9394146849683467,
+      3.9525493083694627,
+      3.9821239179333845,
+      4.108035998482559,
+      4.115054847251427,
+      4.122481007329502,
+      4.146335853279232,
+      4.161604238005927,
+      4.183314414537017,
+      4.257523477136058,
+      4.268833062783958,
+      4.308723926680647,
+      4.309031828176833,
+      4.323979925114061,
+      4.330154326688803,
+      4.402871243050723,
+      4.415122573922088,
+      4.447663612248693,
+      4.455519804031145,
+      4.508581311298359,
+      4.552862855194238,
+      4.566163574364864,
+      4.571792590266178,
+      4.584508415114825,
+      4.589108908030236,
+      4.594505258970804,
+      4.666514835180503,
+      4.675604147788462,
+      4.7155461621730534,
+      4.763502687036078,
+      4.858448014220727,
+      4.862353595966437,
+      4.904500605760951,
+      4.921713863423732,
+      4.925952422766292,
+      4.943281929736123,
+      4.947465512132511,
+      4.980124513445081,
+      5.013446074304854,
+      5.046134005400821,
+      5.0479111152683975,
+      5.060842992330178,
+      5.061589194120358,
+      5.0689626543132835,
+      5.077942565786983,
+      5.092014927433471,
+      5.097235944369368,
+      5.1292420160597,
+      5.137396160507841,
+      5.157598972222776,
+      5.1639772825566075,
+      5.171900171314472,
+      5.173589896111398,
+      5.181485707982074,
+      5.1863108481891755,
+      5.192572306489339,
+      5.2253691906920965,
+      5.265862321410174,
+      5.291127350339228,
+      5.322107214095309,
+      5.380621827714055,
+      5.394928353794073,
+      5.395926083340329,
+      5.423166137258664,
+      5.434383799242618,
+      5.437490609963283,
+      5.4475760017148085,
+      5.449867156637615,
+      5.4623754866706875,
+      5.468124643716009,
+      5.497173653162544,
+      5.525217153512395,
+      5.536233796913848,
+      5.57464268073612,
+      5.579448072955274,
+      5.60415104359149,
+      5.644636016047395,
+      5.668903957264267,
+      5.698149804898707,
+      5.700631291486744,
+      5.9315275990700815,
+      5.932129080525288,
+      5.942644038579697,
+      6.009768363133217,
+      6.021861755906372,
+      6.1956218354213535,
+      6.276463139908149,
+      6.286319162556656,
+      6.369910180156035,
+      6.441744340406628,
+      6.52762447509069,
+      6.574222057883336,
+      7.081144756942989,
+      7.752943285992451,
+      7.799106131869207,
+      7.857700396861374,
+      8.778075476259797,
+      8.88150746618669,
+      8.979388433131883,
+      10.017296940885364,
+      10.017740067715712,
+      10.62091333560238,
+      11.812731064955148,
+      14.045813422950404,
+      15.758360160149604,
+      29.200022770095472
+    ]
+  },
+  "note": "Thresholds were set on the calibration split only, before any inference star was analysed.",
+  "revisions": [
+    {
+      "at": "2026-11-20T23:22:04+00:00",
+      "from_hash": "66f5714d6b20f9c8",
+      "change": "sde 13.48 -> 8.0",
+      "why": "The predeclared 99th-percentile rule was set by the two highest of 120 flux-inverted light curves; they are inverted periodic variables (strong repeating signals at 0.76-7.3 d), not dips. With every check applied at SDE 8, no inverted or real calibration light curve qualified (see 'nullcheck'). Decided on calibration data only; no inference star had been selected or analysed.",
+      "correction": "2026-11-21: an earlier draft of this note attributed the outliers to inverted flares; that was not verified and was wrong."
+    }
+  ],
+  "nullcheck": {
+    "spec_hash": "2e3eef25f9b4d5f3",
+    "run": "2026-11-20T23:53:30+00:00",
+    "summary": {
+      "real": {
+        "stars": 120,
+        "qualifying": 0,
+        "with_detections": 10,
+        "errors": 0
+      },
+      "inverted": {
+        "stars": 120,
+        "qualifying": 0,
+        "with_detections": 7,
+        "errors": 0
+      }
+    },
+    "stars": [
+      {
+        "tic": 9967295,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 12418258,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 14091704,
+        "real": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 0.7646643060416627,
+              "sde": 29.200022770095472,
+              "outcome": "Ordinary dip shape",
+              "reason": "Ingress/egress asymmetry +0.05, preference over a symmetric dip -3.3 (BIC)."
+            }
+          ]
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 24909152,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 32354173,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 32542624,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 37152232,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 44669683,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 49703944,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 64841664,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 65345479,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 88379180,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 88417084,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 88524246,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 92226327,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 93281936,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 93686970,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 95461590,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 97163088,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 98778015,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 99210610,
+        "real": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 2.282557845963199,
+              "sde": 10.017296940885364,
+              "outcome": "Consistent with a known kind of source",
+              "reason": "Ingress/egress asymmetry -0.09, preference over a symmetric dip -9.4 (BIC)."
+            }
+          ]
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 1.1419882625627444,
+              "sde": 11.345125941319324,
+              "outcome": "Likely instrumental",
+              "reason": "Ingress/egress asymmetry +0.11, preference over a symmetric dip -9.0 (BIC)."
+            }
+          ]
+        }
+      },
+      {
+        "tic": 100794114,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 101103443,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 110606015,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 1.288813561289538,
+              "sde": 9.019226911176299,
+              "outcome": "Consistent with a known kind of source",
+              "reason": "Ingress/egress asymmetry +0.00, preference over a symmetric dip -9.0 (BIC)."
+            }
+          ]
+        }
+      },
+      {
+        "tic": 119151174,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 122125901,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 122284456,
+        "real": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 6.109326756411636,
+              "sde": 8.979388433131883,
+              "outcome": "Insufficient observations",
+              "reason": "Only 2 covered events; the family requires 3."
+            },
+            {
+              "period": 5.991765816102339,
+              "sde": 8.200433535212305,
+              "outcome": "Insufficient observations",
+              "reason": "Only 2 covered events; the family requires 3."
+            }
+          ]
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 124843326,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 139561199,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 142850678,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 142944344,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 142944493,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 143169011,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 144585035,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 146249551,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 146597820,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 148898737,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 7.333339529215951,
+              "sde": 13.830418497912133,
+              "outcome": "Insufficient observations",
+              "reason": "Only 1 covered events; the family requires 3."
+            }
+          ]
+        }
+      },
+      {
+        "tic": 152265254,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 159489053,
+        "real": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 0.9168318613117321,
+              "sde": 10.62091333560238,
+              "outcome": "Likely instrumental",
+              "reason": "Ingress/egress asymmetry -0.08, preference over a symmetric dip -8.9 (BIC)."
+            },
+            {
+              "period": 0.9168318613117321,
+              "sde": 12.225759049501828,
+              "outcome": "Consistent with a known kind of source",
+              "reason": "Ingress/egress asymmetry +0.13, preference over a symmetric dip -8.0 (BIC)."
+            },
+            {
+              "period": 0.9191233767500391,
+              "sde": 121.56896133313344,
+              "outcome": "Consistent with a known kind of source",
+              "reason": "Ingress/egress asymmetry +0.56, preference over a symmetric dip -8.5 (BIC)."
+            }
+          ]
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 0.9179104968784607,
+              "sde": 11.974693030844278,
+              "outcome": "Consistent with a known kind of source",
+              "reason": "Ingress/egress asymmetry +0.64, preference over a symmetric dip -8.1 (BIC)."
+            },
+            {
+              "period": 0.9179104968784607,
+              "sde": 13.159035775043902,
+              "outcome": "Likely instrumental",
+              "reason": "Ingress/egress asymmetry -0.47, preference over a symmetric dip -2.2 (BIC)."
+            },
+            {
+              "period": 0.9162828880351599,
+              "sde": 14.122137553546708,
+              "outcome": "Likely instrumental",
+              "reason": "Ingress/egress asymmetry +0.00, preference over a symmetric dip -8.7 (BIC)."
+            }
+          ]
+        }
+      },
+      {
+        "tic": 165123946,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 165886019,
+        "real": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 0.8392864194011657,
+              "sde": 11.812731064955148,
+              "outcome": "Likely instrumental",
+              "reason": "Ingress/egress asymmetry +0.00, preference over a symmetric dip -9.3 (BIC)."
+            }
+          ]
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 0.8397523184806754,
+              "sde": 10.158605434561197,
+              "outcome": "Likely instrumental",
+              "reason": "Ingress/egress asymmetry +0.08, preference over a symmetric dip -8.7 (BIC)."
+            }
+          ]
+        }
+      },
+      {
+        "tic": 166775076,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 166874980,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 168750495,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 170869314,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 172404771,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 172405494,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 176780257,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 178199994,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 179622269,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 184448953,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 201748996,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 206652542,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 218432477,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 218978409,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 231267979,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 231620211,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 235001845,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 254628110,
+        "real": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 0.7596071356866992,
+              "sde": 15.758360160149604,
+              "outcome": "Outside the frozen family",
+              "reason": "Dip lasts 41% of the cycle; the family allows 8%. Usually stellar variability."
+            },
+            {
+              "period": 0.7596071356866992,
+              "sde": 37.594492981345894,
+              "outcome": "Outside the frozen family",
+              "reason": "Dip lasts 35% of the cycle; the family allows 8%. Usually stellar variability."
+            }
+          ]
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 0.7596071356866992,
+              "sde": 19.765747863944107,
+              "outcome": "Outside the frozen family",
+              "reason": "Dip lasts 23% of the cycle; the family allows 8%. Usually stellar variability."
+            },
+            {
+              "period": 0.7594049307171469,
+              "sde": 22.93491687733287,
+              "outcome": "Outside the frozen family",
+              "reason": "Dip lasts 20% of the cycle; the family allows 8%. Usually stellar variability."
+            }
+          ]
+        }
+      },
+      {
+        "tic": 259718796,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 259762205,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 277774250,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 289636657,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 290403648,
+        "real": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 6.545487220606031,
+              "sde": 8.778075476259797,
+              "outcome": "Insufficient observations",
+              "reason": "Only 2 covered events; the family requires 3."
+            }
+          ]
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 292546894,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 301398507,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 316831862,
+        "real": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 1.4973597123976672,
+              "sde": 10.017740067715712,
+              "outcome": "Consistent with a known kind of source",
+              "reason": "Ingress/egress asymmetry +0.33, preference over a symmetric dip -10.0 (BIC)."
+            }
+          ]
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 1.4997807039702917,
+              "sde": 8.133789358967435,
+              "outcome": "Consistent with a known kind of source",
+              "reason": "Ingress/egress asymmetry +0.09, preference over a symmetric dip -7.6 (BIC)."
+            }
+          ]
+        }
+      },
+      {
+        "tic": 317551218,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 321052371,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 322899410,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 341145518,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 343297686,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 360229898,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 376777782,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 387108320,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 398734243,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 419084538,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 462145564,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 610239829,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 610306050,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 615858463,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 630105682,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 631798111,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 631953687,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 631986723,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 632213976,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 632313975,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 632457557,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 651207073,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 651488998,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 651598946,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 651606113,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 651741214,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 671142468,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 685979161,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 686463538,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 706540512,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 707726728,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 776585501,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 782769614,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1112466814,
+        "real": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 0.7455746552054124,
+              "sde": 14.045813422950404,
+              "outcome": "Likely instrumental",
+              "reason": "Ingress/egress asymmetry +0.00, preference over a symmetric dip -9.0 (BIC)."
+            }
+          ]
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1166737633,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1251708628,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1252348362,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1335522317,
+        "real": {
+          "qualifies": false,
+          "outcome": "Signals found, all explained or outside the family",
+          "detections": [
+            {
+              "period": 0.7664288367851052,
+              "sde": 8.88150746618669,
+              "outcome": "Likely instrumental",
+              "reason": "Ingress/egress asymmetry -0.33, preference over a symmetric dip -9.1 (BIC)."
+            },
+            {
+              "period": 0.7675735335916322,
+              "sde": 10.56995199089247,
+              "outcome": "Consistent with a known kind of source",
+              "reason": "Ingress/egress asymmetry -0.41, preference over a symmetric dip -3.6 (BIC)."
+            }
+          ]
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1509412702,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1514354162,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1818223475,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1819484655,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1923233407,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1924614010,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1988056980,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1989156685,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 1991310168,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 2026987682,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 2027169427,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 2055164372,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 2055677339,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 2055965524,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      },
+      {
+        "tic": 10000194881,
+        "real": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        },
+        "inverted": {
+          "qualifies": false,
+          "outcome": "No qualifying signal",
+          "detections": []
+        }
+      }
+    ]
+  },
+  "legacy_workload": {
+    "method": "ASTRA v0.2 screen: equal-weight BLS, S/N>=7, >=3 events, 0.7-8 d",
+    "summary": {
+      "real": {
+        "flagged": 40,
+        "stars": 120
+      },
+      "inverted": {
+        "flagged": 38,
+        "stars": 120
+      }
+    }
+  }
+}

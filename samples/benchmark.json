@@ -1,0 +1,74 @@
+{
+  "seed": 2718,
+  "conditions": "20 days, 10-minute cadence, one gap, 500 ppm white noise, 200 ppm sinusoidal trend, 2.64-hour boxes. Four injections from 300 to 2,000 ppm and four controls. Direct period agreement within 2%.",
+  "recovered": 2,
+  "injected": 4,
+  "controls": 4,
+  "false_positives": 0,
+  "trials": [
+    {
+      "injected_period": null,
+      "depth_ppm": 0.0,
+      "fitted_period": 0.9631035231342523,
+      "screened": false,
+      "strength": 4.772275501039148,
+      "recovered": false
+    },
+    {
+      "injected_period": null,
+      "depth_ppm": 0.0,
+      "fitted_period": 3.6002039706375353,
+      "screened": false,
+      "strength": 4.430960491455882,
+      "recovered": false
+    },
+    {
+      "injected_period": null,
+      "depth_ppm": 0.0,
+      "fitted_period": 3.357351470090772,
+      "screened": false,
+      "strength": 4.481625659088897,
+      "recovered": false
+    },
+    {
+      "injected_period": null,
+      "depth_ppm": 0.0,
+      "fitted_period": 8.401656129960154,
+      "screened": false,
+      "strength": 4.776468535125852,
+      "recovered": false
+    },
+    {
+      "injected_period": 4.50029266044346,
+      "depth_ppm": 300.0,
+      "fitted_period": 0.9084944419034228,
+      "screened": false,
+      "strength": 5.332792716026645,
+      "recovered": false
+    },
+    {
+      "injected_period": 3.94943329484727,
+      "depth_ppm": 500.0,
+      "fitted_period": 3.958421064131166,
+      "screened": false,
+      "strength": 6.945501308600216,
+      "recovered": false
+    },
+    {
+      "injected_period": 2.107539755390317,
+      "depth_ppm": 1000.0,
+      "fitted_period": 2.1069000062585457,
+      "screened": true,
+      "strength": 22.944654973577244,
+      "recovered": true
+    },
+    {
+      "injected_period": 4.065901016412329,
+      "depth_ppm": 2000.0,
+      "fitted_period": 4.06716653426714,
+      "screened": true,
+      "strength": 31.412548235598692,
+      "recovered": true
+    }
+  ]
+}
